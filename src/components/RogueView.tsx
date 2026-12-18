@@ -90,11 +90,11 @@ export const RogueView: React.FC = () => {
             <ShieldAlert className="w-6 h-6 text-amber-400" />
             <h1 className="text-lg md:text-xl font-bold font-mono text-white">Rogue Anomaly Detection Suite</h1>
             <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-900/60 text-amber-300 border border-amber-700">
-              Active Security Guard
+              Heuristic analysis
             </span>
           </div>
           <p className="text-xs text-slate-400 font-mono mt-1">
-            Full-spectrum detection across rogue processes, code smells, hazardous AI outputs, and user anomalies.
+            Local heuristic checks over supplied text and bundled examples. This view does not monitor host processes, live network traffic, or production user telemetry.
           </p>
         </div>
 
