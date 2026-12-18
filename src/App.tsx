@@ -6,12 +6,13 @@ import { CodebaseView } from './components/CodebaseView';
 import { PiLabView } from './components/PiLabView';
 import { ConfigView } from './components/ConfigView';
 import { IntegrationsView } from './components/IntegrationsView';
+import { BlockchainView } from './components/BlockchainView';
 import { SponsorModal } from './components/SponsorModal';
 import { AVAILABLE_MODELS } from './services/inferenceEngine';
 import { ModelInfo } from './types';
 
 export function App() {
-  const [activeTab, setActiveTab] = useState<'terminal' | 'rogue' | 'codebase' | 'pi' | 'config' | 'integrations'>('terminal');
+  const [activeTab, setActiveTab] = useState<'terminal' | 'rogue' | 'codebase' | 'pi' | 'config' | 'integrations' | 'blockchain'>('terminal');
   const [activeModel, setActiveModel] = useState<ModelInfo>(AVAILABLE_MODELS[0]);
   const [theme, setTheme] = useState<'dark' | 'matrix' | 'cyberpunk' | 'slate'>('dark');
   const [isSponsorOpen, setIsSponsorOpen] = useState(false);
@@ -51,6 +52,7 @@ export function App() {
             onModelChange={setActiveModel}
           />
         )}
+        {activeTab === 'blockchain' && <BlockchainView />}
         {activeTab === 'integrations' && (
           <IntegrationsView onOpenSponsor={() => setIsSponsorOpen(true)} />
         )}
