@@ -1,0 +1,85 @@
+# CODEX_PROGRESS.md — Unified BitNet AI Security Bot
+
+## Execution record
+
+- Date: 2026-12-18
+- Repository: https://github.com/PAC-CHAT/bnn-code
+- Base branch: `security/add-cargo-audit-workflow`
+- Implementation branch: `feat/unified-bitnet-ai-security-bot`
+- Scope: full platform extension; multi-chain read-only first.
+- Repository permissions confirmed: admin, maintain, pull, push.
+
+## Baseline audit — remote repository inspection
+
+- Confirmed the repository is a React 19 / TypeScript / Vite application, not a complete blockchain forensic backend.
+- Confirmed root package scripts initially exposed only `dev`, `build`, and `preview`; no Node API or test script existed.
+- Confirmed existing BNN inference and rogue-analysis UI contains canned/sample output and claims of successful checks that are not backed by executed model inference or test runs. These legacy features must not be represented as live/verified intelligence.
+- Confirmed the existing repository contains multiple project areas and large bundled/environment artifacts; Rust manifests were not found at the repository root or in the nested `bnn-code/` directory during path inspection.
+- Existing `.github/workflows/security-audit.yml` is Dependabot configuration misplaced under workflows; `.github/dependabot.yml` also exists.
+- Existing `.github/workflows/cargo-audit.yml` grants write permissions and pushes generated evidence. This needs a dedicated CI security correction before enabling.
+- No repository files on the base branch have been modified; work is isolated on the feature branch.
+
+## Phase 1 — multi-chain read-only foundation
+
+### Implemented on feature branch
+
+- Added server-side chain registry for Ethereum, Base, Arbitrum One, Optimism, Polygon PoS, BNB Smart Chain, and Solana.
+- Added Node.js HTTP API with fixed read-only routes for provider status and public wallet snapshots.
+- EVM methods are limited to `eth_chainId`, `eth_blockNumber`, `eth_getBalance`, and `eth_getTransactionCount`; Solana methods are limited to `getVersion`, `getSlot`, and `getBalance`.
+- Added server-side HTTPS RPC URL validation (loopback HTTP only for local development), origin allowlist, GET-only API, per-IP rate limiting, bounded RPC timeout, JSON validation, and chain-ID verification for EVM endpoints.
+- Added typed frontend API client and a Blockchain dashboard view. Unconfigured RPC providers are clearly identified; no synthetic wallet balances or fabricated blocks are displayed.
+- Added `.env.example`; local environment files are ignored by Git.
+- Added Vite API proxy and package scripts for API start, Node tests, and API syntax checks.
+- Added architecture and operating-boundary documentation.
+- No signing, broadcasting, private-key/seed phrase collection, contract deployment, or mainnet state-changing action was added.
+
+### Files added
+
+- `server/chain-registry.mjs`
+- `server/index.mjs`
+- `src/services/blockchainApi.ts`
+- `src/components/BlockchainView.tsx`
+- `tests/server.test.mjs`
+- `.env.example`
+- `docs/UNIFIED_PLATFORM_ARCHITECTURE.md`
+
+### Files updated
+
+- `src/App.tsx`
+- `src/components/Header.tsx`
+- `package.json`
+- `vite.config.ts`
+- `README.md`
+- `.gitignore`
+
+## Actual validation results
+
+| Check | Command / method | Result |
+|---|---|---|
+| GitHub repository access | GitHub repository metadata and file reads | PASS |
+| Feature branch creation | Create `feat/unified-bitnet-ai-security-bot` from inspected base branch | PASS |
+| Remote file writes | GitHub contents API; per-file commit SHAs returned | PASS |
+| Local API syntax | `npm run check:server` | NOT RUN in this environment |
+| API tests | `npm test` | NOT RUN in this environment |
+| Frontend production build | `npm run build` | NOT RUN in this environment |
+| Live RPC integration | Requires operator-supplied provider endpoints and credentials | NOT RUN |
+| Security scan / dependency audit | No scan executed in this environment | NOT RUN |
+| Mainnet state-changing actions | Not authorized or implemented | NOT PERFORMED |
+
+## CI
+
+A feature-branch GitHub Actions workflow is being added to run API syntax checks, API tests, and the Vite production build. CI results must be read from the actual workflow run; workflow-file creation is not evidence of a passing run.
+
+## Remaining production gates
+
+1. Execute the feature-branch CI and remediate all failures.
+2. Configure and test at least one provider per supported chain; confirm EVM chain IDs and Solana RPC responses.
+3. Add transaction/contract event indexing, evidence provenance, normalized schemas, retention controls, and reproducible evidence digests.
+4. Implement deterministic security detectors with labeled test fixtures; remove or relabel canned legacy success claims.
+5. Add agent orchestration with explicit tool scopes, policy enforcement, approvals, and audit records.
+6. Add authentication/RBAC, persistent storage, observability, deployment hardening, SAST, secret scanning, and dependency/SBOM review.
+7. Perform controlled testnet integration tests. No mainnet write action without separate approval.
+
+## Current status
+
+**Phase 1 foundation committed to the feature branch. Production readiness is NOT ESTABLISHED.** Build, automated tests, live RPC integration, and security scans have not yet been executed in this environment. No deployment or mainnet transaction was performed.
