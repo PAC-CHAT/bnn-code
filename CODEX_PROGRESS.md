@@ -118,3 +118,13 @@ A feature-branch GitHub Actions workflow is being added to run API syntax checks
 - Confirmed the precise failure: `actions/setup-node@v4` exited with `Dependencies lock file is not found` because `cache: npm` was configured but the repository has no `package-lock.json`, `npm-shrinkwrap.json`, or `yarn.lock`.
 - Removed `cache: npm` from `.github/workflows/platform-checks.yml`. Node.js 22 setup no longer requires a lockfile for cache-key calculation; the existing `npm install --ignore-scripts`, API syntax, API tests, and frontend build steps remain in place.
 - This is a workflow configuration fix only. It is not evidence that dependencies installed or that any test/build passed. A new GitHub Actions run must complete to validate the remediation.
+
+
+## CI test failure diagnosis and correction (2026-12-18)
+
+- After removing the npm cache setting, GitHub Actions successfully selected Node.js 22.24.0, installed dependencies (87 packages; npm reported 0 vulnerabilities), and passed `npm run check:server`.
+- The first post-remediation platform workflow runs [50212287503](https://github.com/PAC-CHAT/bnn-code/actions/runs/50212287503) and [50212293714](https://github.com/PAC-CHAT/bnn-code/actions/runs/50212293714) both reached `npm test` and failed the same test assertion in `tests/server.test.mjs:75`.
+- Root cause: the test sorted the observed JSON-RPC method names but compared them against an expected array in unsorted order. The implementation invokes both allowed methods concurrently with `Promise.all`, so the assertion must be order-independent.
+- Corrected the assertion to compare a sorted copy of the observed calls with the lexicographically sorted expected methods. Commit: `f700992c19c2801bbe1df4297e0637c1b7992e69`.
+- This test correction has been committed, but its new CI run has not yet been observed. Frontend production build was skipped in the failed runs because the test step failed. Do not report the suite or build as passing until the next run completes.
+- Security note: npm install reported 0 vulnerabilities in its default audit summary during these runs; this is not a substitute for dedicated SAST, secret scanning, SBOM review, or full security validation.
