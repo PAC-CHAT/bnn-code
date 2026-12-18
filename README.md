@@ -29,3 +29,35 @@ npm run build
 ## License
 
 MIT License — Copyright (c) 2026 Mr. Yotsawarit Pudpong
+
+
+## BitNet AI Security Bot — multi-chain read-only mode
+
+The platform now includes an initial read-only blockchain intelligence module for Ethereum, Base, Arbitrum One, Optimism, Polygon PoS, BNB Smart Chain, and Solana.
+
+### Start the services
+
+Terminal 1 — API:
+```bash
+cp .env.example .env
+# Add read-only HTTPS RPC endpoints to .env
+npm run api
+```
+
+Terminal 2 — web application:
+```bash
+npm install
+npm run dev
+```
+
+Open `http://localhost:3000`. Use the **Blockchain** tab to check configured RPC providers and inspect public wallet addresses.
+
+### Validation
+
+```bash
+npm run check:server
+npm test
+npm run build
+```
+
+RPC endpoints and provider credentials are server-side only. The API exposes a fixed allowlist of read-only methods; it does not accept arbitrary RPC method names or transaction payloads.
