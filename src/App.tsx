@@ -63,10 +63,10 @@ export function App() {
         <div className="flex items-center gap-3">
           <span className="flex items-center gap-1.5 text-slate-400">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block animate-pulse"></span>
-            BNN Inference Engine: <span className="text-emerald-400 font-semibold">Online</span>
+            Web application: <span className="text-emerald-400 font-semibold">Online</span>
           </span>
           <span className="hidden sm:inline text-slate-700">|</span>
-          <span className="hidden sm:inline text-slate-400">SIMD: SSE4.2 Vectorized</span>
+          <span className="hidden sm:inline text-slate-400">Inference runtime: Not configured</span>
           <span className="hidden sm:inline text-slate-700">|</span>
           <span className="hidden md:inline text-slate-400">Memory: ~{activeModel.sizeMb}MB</span>
         </div>
