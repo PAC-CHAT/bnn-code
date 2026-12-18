@@ -128,3 +128,15 @@ A feature-branch GitHub Actions workflow is being added to run API syntax checks
 - Corrected the assertion to compare a sorted copy of the observed calls with the lexicographically sorted expected methods. Commit: `f700992c19c2801bbe1df4297e0637c1b7992e69`.
 - This test correction has been committed, but its new CI run has not yet been observed. Frontend production build was skipped in the failed runs because the test step failed. Do not report the suite or build as passing until the next run completes.
 - Security note: npm install reported 0 vulnerabilities in its default audit summary during these runs; this is not a substitute for dedicated SAST, secret scanning, SBOM review, or full security validation.
+
+
+## Successful platform CI validation (2026-12-18)
+
+- GitHub Actions run [50212508517](https://github.com/PAC-CHAT/bnn-code/actions/runs/50212508517) completed with conclusion **SUCCESS** on commit `f700992c19c2801bbe1df4297e0637c1b7992e69`.
+- `actions/setup-node@v4` — PASS (Node.js 22.24.0).
+- `npm install --ignore-scripts` — PASS (87 packages added; npm reported 0 vulnerabilities in its install-time audit summary).
+- `npm run check:server` — PASS.
+- `npm test` — PASS (7 tests, 7 passed, 0 failed).
+- `npm run build` — PASS (Vite production frontend build).
+- This establishes the CI checks above for that exact commit. It does not establish live RPC integration, provider behavior against real networks, SAST, secret scanning, SBOM review, deployment readiness, or production readiness.
+- The CI result has been recorded in this progress file in a follow-up commit; that documentation-only commit is separate from the validated code commit.
