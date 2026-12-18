@@ -151,3 +151,10 @@ A feature-branch GitHub Actions workflow is being added to run API syntax checks
 - Added `npm audit --audit-level=moderate` as an explicit dependency vulnerability audit step in `.github/workflows/platform-checks.yml`.
 - Commits: cargo workflow `2cafd602f9521e233f15c140f05f409cf35df070`; platform workflow `c27a2b314911b2d45e9efa32b084ef653cbc524b`; removal of misplaced workflow `a1208f81979ce48dd4ee4c26fccaa9e27fafe516`.
 - These are configuration remediations only. The new npm audit and updated workflows must complete in GitHub Actions before their outcomes can be reported. No SAST or secret-scanning result is established yet.
+
+
+## Security workflow execution update (2026-12-18)
+
+- Rust dependency workflow run [50212709030](https://github.com/PAC-CHAT/bnn-code/actions/runs/50212709030) completed successfully. Its manifest-detection step passed and confirmed no `Cargo.toml` exists; Rust setup and `cargo audit` were correctly skipped. This is **NOT APPLICABLE**, not a Rust audit pass.
+- Updated platform workflow run [50212714593](https://github.com/PAC-CHAT/bnn-code/actions/runs/50212714593) was observed in progress after checkout and Node setup; dependency installation was still running at the time of this record. The new `npm audit --audit-level=moderate` step and subsequent checks have not yet reported results.
+- The duplicate invalid workflow file was deleted, but GitHub still emitted a final event for its deletion commit; that event refers to the removed workflow and is not evidence of a current security scan.
