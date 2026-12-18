@@ -83,3 +83,18 @@ A feature-branch GitHub Actions workflow is being added to run API syntax checks
 ## Current status
 
 **Phase 1 foundation committed to the feature branch. Production readiness is NOT ESTABLISHED.** Build, automated tests, live RPC integration, and security scans have not yet been executed in this environment. No deployment or mainnet transaction was performed.
+
+
+## Phase 1.1 — truthful status labels
+
+- Updated the application footer to report web application availability separately from inference runtime availability.
+- Removed unsupported UI claims that ONNX Runtime / SSE4.2 were online and that a model had been loaded. The terminal now identifies the bundled code index as illustrative and the inference runtime as unconfigured.
+- Relabeled the rogue-analysis UI as heuristic analysis and disclosed that it does not monitor host processes, live network traffic, or production user telemetry.
+- Updated the Header navigation type to include the new Blockchain tab.
+
+## Validation attempt update (2026-12-18)
+
+- Attempted to clone the implementation branch locally to execute Node syntax checks and API tests. The attempt failed before checkout because this execution environment could not resolve `github.com` (DNS/network unavailable); no local test command was run.
+- Queried GitHub Actions workflow runs for `feat/unified-bitnet-ai-security-bot`: the API returned `total_count: 0`; there is no CI run result to report yet.
+- Re-read the committed API, workflow, and progress files from GitHub to confirm that the feature-branch artifacts are present.
+- Consequently, Node syntax checks, API tests, TypeScript compilation, Vite production build, dependency audit, SAST, secret scan, and live RPC tests remain **NOT RUN**. Do not treat the CI workflow definition as a test result.
