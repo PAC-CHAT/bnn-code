@@ -72,7 +72,7 @@ test("EVM status calls are restricted to chain ID and block number and reject a 
   assert.equal(response.status, 200);
   const body = await response.json();
   assert.equal(body.blockNumber, "4660");
-  assert.deepEqual(calls.sort(), ["eth_chainId", "eth_blockNumber"]);
+  assert.deepEqual([...calls].sort(), ["eth_blockNumber", "eth_chainId"]);
 });
 
 test("wallet API validates addresses before invoking the RPC provider", async (t) => {
