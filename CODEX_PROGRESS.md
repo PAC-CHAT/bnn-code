@@ -110,3 +110,11 @@ A feature-branch GitHub Actions workflow is being added to run API syntax checks
 - The earlier statement that there were zero workflow runs is superseded by this observed run. The run history now contains 16 runs for the branch; the latest run is the failure recorded above.
 - No successful build, automated test, dependency audit, SAST, secret scan, or live RPC integration result is established by this run.
 - Pull request #21 remains open and unmerged: https://github.com/Yotsawarit/bnn-code/pull/21.
+
+
+## CI setup remediation (2026-12-18)
+
+- Inspected failed job logs for run [50211975789](https://github.com/PAC-CHAT/bnn-code/actions/runs/50211975789).
+- Confirmed the precise failure: `actions/setup-node@v4` exited with `Dependencies lock file is not found` because `cache: npm` was configured but the repository has no `package-lock.json`, `npm-shrinkwrap.json`, or `yarn.lock`.
+- Removed `cache: npm` from `.github/workflows/platform-checks.yml`. Node.js 22 setup no longer requires a lockfile for cache-key calculation; the existing `npm install --ignore-scripts`, API syntax, API tests, and frontend build steps remain in place.
+- This is a workflow configuration fix only. It is not evidence that dependencies installed or that any test/build passed. A new GitHub Actions run must complete to validate the remediation.
