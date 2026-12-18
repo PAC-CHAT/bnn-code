@@ -117,8 +117,8 @@ export function createApiServer({ env = process.env, fetchImpl = fetch } = {}) {
 
       if (statusMatch) {
         if (chain.family === "evm") {
-          const [actualChainId, blockHex] = await Promise.all([call("eth_chainId", []), call("eth_blockNumber", [])]);
-          const actualChainId = Number(parseQuantity(actualChainId));
+          const [actualChainIdHex, blockHex] = await Promise.all([call("eth_chainId", []), call("eth_blockNumber", [])]);
+          const actualChainId = Number(parseQuantity(actualChainIdHex));
           if (actualChainId !== chain.chainId) return json(response, 502, { error: "chain_id_mismatch", expected: chain.chainId, received: actualChainId }, corsOrigin);
           return json(response, 200, { chain: chain.id, connected: true, blockNumber: parseQuantity(blockHex), observedAt: new Date().toISOString(), source: "rpc" }, corsOrigin);
         }
