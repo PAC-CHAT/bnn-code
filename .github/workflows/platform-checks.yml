@@ -22,6 +22,8 @@ jobs:
           node-version: 22
       - name: Install dependencies
         run: npm install --ignore-scripts
+      - name: Dependency vulnerability audit
+        run: npm audit --audit-level=moderate
       - name: Check API syntax
         run: npm run check:server
       - name: API tests
