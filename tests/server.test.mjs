@@ -53,3 +53,37 @@ test("API rejects untrusted browser origins and write methods", async (t) => {
   const method = await fetch(`${base}/api/health`, { method: "POST" });
   assert.equal(method.status, 405);
 });
+
+test("EVM status calls are restricted to chain ID and block number and reject a mismatched provider", async (t) => {
+  const calls = [];
+  const fakeFetch = async (_url, options) => {
+    const body = JSON.parse(options.body);
+    calls.push(body.method);
+    const result = body.method === "eth_chainId" ? "0x2105" : "0x1234";
+    return new Response(JSON.stringify({ jsonrpc: "2.0", id: 1, result }), { status: 200, headers: { "content-type": "application/json" } });
+  };
+  const server = createApiServer({
+    env: { APP_ORIGINS: "http://localhost:3000", BASE_RPC_URL: "https://rpc.example" },
+    fetchImpl: fakeFetch
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+  const response = await fetch(`http://127.0.0.1:${server.address().port}/api/chains/base/status`);
+  assert.equal(response.status, 200);
+  const body = await response.json();
+  assert.equal(body.blockNumber, "4660");
+  assert.deepEqual(calls.sort(), ["eth_chainId", "eth_blockNumber"]);
+});
+
+test("wallet API validates addresses before invoking the RPC provider", async (t) => {
+  let calls = 0;
+  const server = createApiServer({
+    env: { APP_ORIGINS: "http://localhost:3000", ETHEREUM_RPC_URL: "https://rpc.example" },
+    fetchImpl: async () => { calls++; throw new Error("should not be called"); }
+  });
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => new Promise((resolve) => server.close(resolve)));
+  const response = await fetch(`http://127.0.0.1:${server.address().port}/api/wallet/ethereum/not-a-wallet`);
+  assert.equal(response.status, 400);
+  assert.equal(calls, 0);
+});
