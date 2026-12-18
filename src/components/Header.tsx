@@ -15,7 +15,7 @@ import { ModelInfo } from '../types';
 
 interface HeaderProps {
   activeTab: 'terminal' | 'rogue' | 'codebase' | 'pi' | 'config' | 'integrations' | 'blockchain';
-  setActiveTab: (tab: 'terminal' | 'rogue' | 'codebase' | 'pi' | 'config' | 'integrations') => void;
+  setActiveTab: (tab: 'terminal' | 'rogue' | 'codebase' | 'pi' | 'config' | 'integrations' | 'blockchain') => void;
   activeModel: ModelInfo;
   onOpenSponsor: () => void;
   theme: 'dark' | 'matrix' | 'cyberpunk' | 'slate';
@@ -50,7 +50,7 @@ export const Header: React.FC<HeaderProps> = ({
                 </span>
               </div>
               <p className="text-[11px] text-slate-400 font-mono hidden sm:block">
-                Terminal-native AI coding agent powered by BNNs
+                AI coding and blockchain security workspace
               </p>
             </div>
           </div>
