@@ -8,12 +8,13 @@ import {
   Cpu, 
   Heart, 
   Flame,
-  Layers
+  Layers,
+  Blocks
 } from 'lucide-react';
 import { ModelInfo } from '../types';
 
 interface HeaderProps {
-  activeTab: 'terminal' | 'rogue' | 'codebase' | 'pi' | 'config' | 'integrations';
+  activeTab: 'terminal' | 'rogue' | 'codebase' | 'pi' | 'config' | 'integrations' | 'blockchain';
   setActiveTab: (tab: 'terminal' | 'rogue' | 'codebase' | 'pi' | 'config' | 'integrations') => void;
   activeModel: ModelInfo;
   onOpenSponsor: () => void;
@@ -125,6 +126,18 @@ export const Header: React.FC<HeaderProps> = ({
           >
             <Settings className="w-3.5 h-3.5 text-slate-400" />
             <span>Config & Model</span>
+          </button>
+
+          <button
+            onClick={() => setActiveTab('blockchain')}
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all whitespace-nowrap ${
+              activeTab === 'blockchain'
+                ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-500/40'
+                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60 border border-transparent'
+            }`}
+          >
+            <Blocks className="w-3.5 h-3.5 text-emerald-400" />
+            <span>Blockchain</span>
           </button>
 
           <button
