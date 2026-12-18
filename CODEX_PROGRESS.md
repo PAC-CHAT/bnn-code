@@ -140,3 +140,14 @@ A feature-branch GitHub Actions workflow is being added to run API syntax checks
 - `npm run build` — PASS (Vite production frontend build).
 - This establishes the CI checks above for that exact commit. It does not establish live RPC integration, provider behavior against real networks, SAST, secret scanning, SBOM review, deployment readiness, or production readiness.
 - The CI result has been recorded in this progress file in a follow-up commit; that documentation-only commit is separate from the validated code commit.
+
+
+## Security workflow remediation (2026-12-18)
+
+- Inspected the failed workflow run [50212506895](https://github.com/PAC-CHAT/bnn-code/actions/runs/50212506895). Its workflow path was `.github/workflows/security-audit.yml`, but the file contained Dependabot `version: 2` configuration rather than a GitHub Actions workflow. The same Dependabot configuration already exists in the correct location, `.github/dependabot.yml`.
+- Removed the misplaced duplicate `.github/workflows/security-audit.yml`.
+- Reworked `.github/workflows/cargo-audit.yml` to use read-only `contents: read` permissions, checkout without persisted credentials, and no evidence commit/push. It now checks whether any `Cargo.toml` exists before attempting Rust dependency auditing.
+- Inspected the complete feature-branch Git tree (143 entries): no `Cargo.toml` or `Cargo.lock` exists. Therefore Rust dependency audit is explicitly reported as not applicable for this revision rather than falsely marked as passed.
+- Added `npm audit --audit-level=moderate` as an explicit dependency vulnerability audit step in `.github/workflows/platform-checks.yml`.
+- Commits: cargo workflow `2cafd602f9521e233f15c140f05f409cf35df070`; platform workflow `c27a2b314911b2d45e9efa32b084ef653cbc524b`; removal of misplaced workflow `a1208f81979ce48dd4ee4c26fccaa9e27fafe516`.
+- These are configuration remediations only. The new npm audit and updated workflows must complete in GitHub Actions before their outcomes can be reported. No SAST or secret-scanning result is established yet.
