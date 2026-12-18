@@ -1,5 +1,5 @@
 import { createServer as createHttpServer } from "node:http";
-import { CHAINS, getChain, getConfiguredChains, validateWalletAddress } from "./chain-registry.mjs";
+import { getChain, getConfiguredChains, validateWalletAddress } from "./chain-registry.mjs";
 
 const DEFAULT_ORIGIN = "http://localhost:3000";
 const MAX_REQUESTS_PER_MINUTE = 60;
@@ -30,20 +30,6 @@ function rpcEndpoint(chain, env) {
     throw new Error("RPC endpoints must use HTTPS (HTTP is allowed only for loopback development)");
   }
   return parsed.toString();
-}
-
-async function rpcCall(endpoint, method, params) {
-  const response = await fetch(endpoint, {
-    method: "POST",
-    headers: { "content-type": "application/json" },
-    body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
-    signal: AbortSignal.timeout(RPC_TIMEOUT_MS)
-  });
-  if (!response.ok) throw new Error(`RPC provider returned HTTP ${response.status}`);
-  const body = await response.json();
-  if (body.error) throw new Error(body.error.message || "RPC provider returned an error");
-  if (!Object.hasOwn(body, "result")) throw new Error("Malformed JSON-RPC response");
-  return body.result;
 }
 
 function parseQuantity(value) {
