@@ -32,14 +32,14 @@ export const TerminalView: React.FC<TerminalViewProps> = ({
       id: 'init-1',
       timestamp: new Date().toLocaleTimeString(),
       command: 'bnn --version',
-      output: 'bnn-code 0.1.3 (x86_64-unknown-linux-gnu)\nTerminal-native AI coding agent powered by BNNs\nEngine: ONNX Runtime v1.17 + SSE4.2 Vectorized SIMD',
+      output: 'bnn-code 0.1.3 (x86_64-unknown-linux-gnu)\nTerminal-native AI coding agent powered by BNNs\nInference runtime: Not configured; terminal responses are deterministic demonstrations',
       category: 'system'
     },
     {
       id: 'init-2',
       timestamp: new Date().toLocaleTimeString(),
       command: 'bnn stats',
-      output: 'Codebase indexed: 5 files, 18 AST chunks\nModel loaded: CodeBERTa-Small (1-bit BNN) | Context: 4096 tokens\nType "help" for commands, or select a preset below to try BNN Code!',
+      output: 'Bundled sample index loaded: 5 illustrative files\nNo ONNX model weights or inference runtime have been loaded\nType "help" for commands, or select a preset below to try BNN Code!',
       category: 'info'
     }
   ]);
@@ -404,13 +404,13 @@ export const TerminalView: React.FC<TerminalViewProps> = ({
               <Cpu className="w-3.5 h-3.5" />
               <span>BNN Runtime Status</span>
             </div>
-            <span className="text-[10px] text-emerald-400">SSE4.2 OK</span>
+            <span className="text-[10px] text-amber-400">Runtime not verified</span>
           </div>
           <div className="grid grid-cols-2 gap-2 text-[11px] text-slate-400 pt-1 border-t border-slate-800/60">
             <div>Quantization: <span className="text-slate-200">1-bit Binary</span></div>
             <div>Footprint: <span className="text-slate-200">{activeModel.sizeMb} MB</span></div>
             <div>Max Tokens: <span className="text-slate-200">{activeModel.maxTokens}</span></div>
-            <div>Architecture: <span className="text-slate-200">ONNX BNN</span></div>
+            <div>Architecture: <span className="text-slate-200">Metadata only</span></div>
           </div>
         </div>
       </div>
